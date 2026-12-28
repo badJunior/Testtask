@@ -1,0 +1,191 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Golos Text Variable", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-display: "Lora Variable", Georgia, "Times New Roman", serif;
+
+  --color-paper: #f2eee4;
+  --color-paper-deep: #e7dfcf;
+  --color-surface: #fffdf8;
+  --color-ink: #1b1a17;
+  --color-ink-soft: #4a463e;
+  --color-ink-muted: #7c766a;
+  --color-line: #ded6c6;
+  --color-lime: #d8f26b;
+  --color-lime-soft: #eef9c5;
+  --color-coral: #e2603f;
+  --color-coral-soft: #fbe7df;
+  --color-moss: #2f5b4e;
+  --color-moss-soft: #e1eee7;
+
+  --shadow-panel: 0 28px 80px -36px rgb(27 26 23 / 0.35);
+  --shadow-lift: 0 18px 44px -24px rgb(27 26 23 / 0.3);
+
+  --animate-rise: rise 0.6s cubic-bezier(0.22, 1, 0.36, 1) both;
+  --animate-rise-late: rise 0.6s cubic-bezier(0.22, 1, 0.36, 1) 0.12s both;
+  --animate-fade: fade 0.35s ease-out both;
+  --animate-shimmer: shimmer 1.7s linear infinite;
+  --animate-breathe: breathe 2.6s ease-in-out infinite;
+
+  @keyframes rise {
+    from {
+      opacity: 0;
+      transform: translateY(18px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+
+  @keyframes fade {
+    from {
+      opacity: 0;
+    }
+    to {
+      opacity: 1;
+    }
+  }
+
+  @keyframes shimmer {
+    from {
+      background-position: 200% 0;
+    }
+    to {
+      background-position: -200% 0;
+    }
+  }
+
+  @keyframes breathe {
+    0%,
+    100% {
+      opacity: 0.55;
+      transform: scale(1);
+    }
+    50% {
+      opacity: 1;
+      transform: scale(1.08);
+    }
+  }
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    min-width: 320px;
+    background-color: var(--color-paper);
+    color: var(--color-ink);
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+  }
+
+  body::before {
+    position: fixed;
+    inset: 0;
+    z-index: 70;
+    pointer-events: none;
+    content: "";
+    opacity: 0.035;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 220 220' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  }
+
+  ::selection {
+    background: var(--color-lime);
+    color: var(--color-ink);
+  }
+
+  button,
+  a,
+  textarea {
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  textarea {
+    scrollbar-color: rgb(243 239 229 / 0.25) transparent;
+    scrollbar-width: thin;
+  }
+}
+
+@layer components {
+  .paper-grid {
+    background-image:
+      linear-gradient(to right, rgb(27 26 23 / 0.045) 1px, transparent 1px),
+      linear-gradient(to bottom, rgb(27 26 23 / 0.045) 1px, transparent 1px);
+    background-size: 76px 76px;
+    mask-image: linear-gradient(to bottom, rgb(0 0 0 / 0.9), transparent 72%);
+  }
+
+  .eyebrow {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    font-size: 0.6875rem;
+    font-weight: 650;
+    letter-spacing: 0.17em;
+    text-transform: uppercase;
+    color: var(--color-ink-muted);
+  }
+
+  .section-number {
+    display: inline-flex;
+    height: 1.75rem;
+    width: 1.75rem;
+    flex-shrink: 0;
+    align-items: center;
+    justify-content: center;
+    border-radius: 9999px;
+    background-color: var(--color-ink);
+    color: var(--color-paper);
+    font-size: 0.625rem;
+    font-weight: 700;
+    letter-spacing: 0.04em;
+    font-variant-numeric: tabular-nums;
+  }
+
+  .section-number-light {
+    background-color: var(--color-lime);
+    color: var(--color-ink);
+  }
+
+  .skeleton-line {
+    border-radius: 9999px;
+    background-image: linear-gradient(
+      90deg,
+      #e9e2d5 20%,
+      #f8f4ea 42%,
+      #e9e2d5 64%
+    );
+    background-size: 200% 100%;
+    animation: shimmer 1.7s linear infinite;
+  }
+
+  .skeleton-dark {
+    border-radius: 9999px;
+    background-image: linear-gradient(
+      90deg,
+      rgb(243 239 229 / 0.09) 20%,
+      rgb(243 239 229 / 0.22) 42%,
+      rgb(243 239 229 / 0.09) 64%
+    );
+    background-size: 200% 100%;
+    animation: shimmer 1.7s linear infinite;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}

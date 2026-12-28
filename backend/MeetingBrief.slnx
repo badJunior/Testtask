@@ -1,0 +1,11 @@
+<Solution>
+  <Folder Name="/src/">
+    <Project Path="src/MeetingBrief.Api/MeetingBrief.Api.csproj" />
+    <Project Path="src/MeetingBrief.Application/MeetingBrief.Application.csproj" />
+    <Project Path="src/MeetingBrief.Domain/MeetingBrief.Domain.csproj" />
+    <Project Path="src/MeetingBrief.Infrastructure/MeetingBrief.Infrastructure.csproj" />
+  </Folder>
+  <Folder Name="/tests/">
+    <Project Path="tests/MeetingBrief.Tests/MeetingBrief.Tests.csproj" />
+  </Folder>
+</Solution>

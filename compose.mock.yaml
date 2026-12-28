@@ -1,0 +1,29 @@
+# Development-only override: runs a small OpenAI-compatible mock LLM next to
+# the real stack, so the UI and the full request flow can be checked without
+# an API key. Never use this override for a real deployment.
+#
+# Usage:
+#   docker compose -f compose.yaml -f compose.mock.yaml up --build -d
+#
+# The regular compose.yaml is not affected by this file.
+services:
+  mock-llm:
+    image: node:24-alpine
+    command: ["node", "/scripts/mock-llm.mjs"]
+    volumes:
+      - ./scripts:/scripts:ro
+    ports:
+      - "4010:4010"
+    restart: unless-stopped
+
+  api:
+    environment:
+      Llm__Provider: openai
+      Llm__ApiKey: mock-key
+      Llm__Model: mock-llm
+      Llm__BaseUrl: http://mock-llm:4010/v1
+    depends_on:
+      db:
+        condition: service_healthy
+      mock-llm:
+        condition: service_started
